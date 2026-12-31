@@ -1,0 +1,48 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Regia</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Regia Radio">
+<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:auto;padding:16px}input,button{font-size:1rem;padding:8px;margin:4px 0}li{margin:8px 0}label{display:block;margin:8px 0}.main{width:100%;padding:16px;background:#0d2b5c;color:#fff;border:0;border-radius:12px;font-weight:bold}#msg{font-weight:bold}</style></head><body>
+<h1>♥ Regia</h1>
+<details id="coll"><summary>Collegamento (solo la prima volta)</summary><label>Chiave di GitHub <input id="chiave" type="password" autocomplete="off"></label><button id="ricorda">Salva chiave</button></details>
+<label>Nome radio <input id="nome" value="Radio Cuore Immacolato"></label>
+<label>Inizio <input id="inizio" type="time" value="10:00"></label>
+<label>Fine <input id="fine" type="time" value="20:00"></label>
+<label>Un annuncio ogni <input id="ogni" type="number" min="1" value="3" style="width:60px"> brani</label>
+<label><b>Aggiungi musica</b><br><input type="file" accept="audio/*,.mp3,.m4a" multiple data-l="brani"></label>
+<ol id="brani"></ol>
+<label><b>Aggiungi annunci e jingle</b><br><input type="file" accept="audio/*,.mp3,.m4a" multiple data-l="annunci"></label>
+<ol id="annunci"></ol>
+<p><b>Appuntamenti fissi (ogni giorno)</b><br><label>Ora <input id="ora" type="time"></label><input type="file" id="app" accept="audio/*,.mp3,.m4a"></p>
+<ul id="appuntamenti"></ul>
+<p id="info"></p>
+<button class="main" id="salva">Manda in onda</button><p id="msg"></p>
+<script>
+const $=id=>document.getElementById(id);let P={brani:[],annunci:[]};
+function disegna(){for(const l of['brani','annunci']){const ol=$(l);ol.innerHTML='';P[l].forEach((x,i)=>{const li=document.createElement('li');li.append(x.titolo+' ('+Math.floor(x.durata/60)+':'+String(Math.round(x.durata%60)).padStart(2,'0').replace('60','59')+') ');
+ const b=(t,f)=>{const e=document.createElement('button');e.textContent=t;e.onclick=f;li.append(e,' ')};
+ b('↑',()=>{if(i){[P[l][i-1],P[l][i]]=[P[l][i],P[l][i-1]];disegna()}});b('Togli',()=>{P[l].splice(i,1);disegna()});ol.append(li)})}
+ const u=$('appuntamenti');u.innerHTML='';P.appuntamenti=(P.appuntamenti||[]).sort((a,b)=>a.ora.localeCompare(b.ora));P.appuntamenti.forEach((x,i)=>{const li=document.createElement('li'),e=document.createElement('button');e.textContent='Togli';e.onclick=()=>{P.appuntamenti.splice(i,1);disegna()};li.append(x.ora+' – '+x.titolo+' ',e);u.append(li)});
+ const m=P.brani.reduce((s,x)=>s+x.durata,0)/60;$('info').textContent='Musica caricata: '+Math.round(m)+' minuti.'}
+const durata=f=>new Promise((ok,no)=>{const a=new Audio(),u=URL.createObjectURL(f);a.preload='metadata';a.onloadedmetadata=()=>{URL.revokeObjectURL(u);ok(a.duration)};a.onerror=no;a.src=u});
+document.querySelectorAll('input[data-l]').forEach(inp=>inp.onchange=async()=>{for(const f of inp.files){try{const d=await durata(f);if(!isFinite(d))throw 0;nuovi[f.name]=f;const v={file:f.name,titolo:f.name.replace(/\.[^.]+$/,''),durata:Math.round(d*100)/100};const L=P[inp.dataset.l],k=L.findIndex(x=>x.file===f.name);k<0?L.push(v):L[k]=v}catch(e){alert('Non riesco a leggere '+f.name)}}inp.value='';disegna()});
+$('app').onchange=async()=>{const f=$('app').files[0],ora=$('ora').value;$('app').value='';if(!f)return;if(!ora)return alert('Scegli prima l\'ora, poi il file.');try{const d=await durata(f);if(!isFinite(d))throw 0;nuovi[f.name]=f;(P.appuntamenti||=[]).push({ora,file:f.name,titolo:f.name.replace(/\.[^.]+$/,''),durata:Math.round(d*100)/100});disegna()}catch(e){alert('Non riesco a leggere '+f.name)}};
+const owner=location.hostname.split('.')[0],repo=location.pathname.split('/')[1];
+const nuovi={};
+let chiave='';try{chiave=localStorage.getItem('chiave')||''}catch(e){}
+$('coll').open=!chiave;
+const msg=t=>$('msg').textContent=t;
+const api=(path,opt={})=>fetch('https://api.github.com/repos/'+owner+'/'+repo+'/contents/'+path,{cache:'no-store',...opt,headers:{Authorization:'Bearer '+chiave,Accept:'application/vnd.github+json'}});
+const base64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]||'');r.onerror=no;r.readAsDataURL(blob)});
+async function info(path){const r=await api(path);if(r.status===404)return null;if(!r.ok)throw new Error(r.status);return r.json()}
+async function carica(path,blob){const v=await info(path);const r=await api(path,{method:'PUT',body:JSON.stringify({message:'Regia: '+path,content:await base64(blob),sha:v?v.sha:undefined})});if(!r.ok)throw new Error(r.status)}
+async function leggi(){try{let j;if(chiave){const v=await info('palinsesto.json');if(!v)return disegna();j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(v.content.replace(/\n/g,'')),c=>c.charCodeAt(0))))}else j=await(await fetch('palinsesto.json?'+Date.now())).json();P=j;for(const k of['nome','inizio','fine','ogni'])$(k).value=j[k]}catch(e){}disegna()}
+$('ricorda').onclick=()=>{chiave=$('chiave').value.trim();try{localStorage.setItem('chiave',chiave)}catch(e){}$('chiave').value='';$('coll').open=false;msg('Chiave salvata.');if(!P.brani.length&&!P.annunci.length&&!(P.appuntamenti||[]).length)leggi()};
+$('salva').onclick=async()=>{if(!chiave){$('coll').open=true;return msg('Prima inserisci la chiave.')}
+ $('salva').disabled=true;
+ try{const tutti=[...P.brani,...P.annunci,...(P.appuntamenti||[])];let n=0;
+  for(const x of tutti){const f=nuovi[x.file];n++;if(!f)continue;msg('Carico '+n+' di '+tutti.length+': '+x.titolo);await carica('audio/'+encodeURIComponent(x.file),f);delete nuovi[x.file]}
+  for(const k of['nome','inizio','fine'])P[k]=$(k).value;P.ogni=+$('ogni').value;
+  await carica('palinsesto.json',new Blob([JSON.stringify(P,null,1)]));
+  msg('Fatto! Tra qualche minuto è in onda.')}
+ catch(e){msg('Non riuscito (errore '+e.message+'). Controlla chiave e connessione, poi riprova.')}
+ $('salva').disabled=false};
+leggi();
+</script></body></html>
