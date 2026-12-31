@@ -33,8 +33,9 @@ function sequenza(p){const out=[];let j=0;p.brani.forEach((b,i)=>{out.push(b);if
  // completa il giro cosi' tutti gli annunci vanno in onda
  if(p.annunci.length&&p.ogni>0&&p.brani.length){let i=p.brani.length;while(j<p.annunci.length){out.push(p.brani[i%p.brani.length]);i++;if(i%p.ogni===0)out.push(p.annunci[j++])}}return out}
 function secondiRoma(){const t=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(Date.now()+scarto));const v=k=>+t.find(x=>x.type===k).value;return v('hour')*3600+v('minute')*60+v('second')}
+const oggi=()=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Rome',weekday:'short'}).format(new Date(Date.now()+scarto)));
 const sec=h=>{const[o,m]=h.split(':');return o*3600+m*60};
-function posizione(){const dur=((sec(P.fine)-sec(P.inizio)+86400)%86400)||86400;const passati=(secondiRoma()-sec(P.inizio)+86400)%86400;for(let i=n;i<seq.length;i++){const d=(secondiRoma()-sec(seq[i].ora)+86400)%86400;if(d<seq[i].durata)return{i,t:d}}
+function posizione(){const dur=((sec(P.fine)-sec(P.inizio)+86400)%86400)||86400;const passati=(secondiRoma()-sec(P.inizio)+86400)%86400;for(let i=n;i<seq.length;i++){const d=(secondiRoma()-sec(seq[i].ora)+86400)%86400;const g=seq[i].giorni,inizio=(oggi()+(d>secondiRoma()?6:0))%7;if(d<seq[i].durata&&(!g||!g.length||g.includes(inizio)))return{i,t:d}}
  if(passati>=dur||!tot)return null;let t=passati%tot;for(let i=0;i<n;i++){if(t<seq[i].durata)return{i,t};t-=seq[i].durata}return{i:0,t:0}}
 function suona(i,t){corrente=i;salto=t;a.src='audio/'+encodeURIComponent(seq[i].file);a.play().catch(()=>{inOnda=false;mostra()});
  if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:seq[i].titolo,artist:P.nome});mostra()}
