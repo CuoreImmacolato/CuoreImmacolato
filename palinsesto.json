@@ -6,9 +6,16 @@
    "durata": 210.08
   }
  ],
- "annunci": [],
+ "annunci": [
+  {
+   "file": "registrazione_31-12-2026.mp3",
+   "titolo": "registrazione_31-12-2026",
+   "durata": 29.96
+  }
+ ],
  "nome": "Podcast Cuore Immacolato",
  "inizio": "00:00",
  "fine": "23:59",
- "ogni": 3
+ "ogni": 1,
+ "appuntamenti": []
 }
