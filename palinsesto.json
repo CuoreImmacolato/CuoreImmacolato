@@ -29,6 +29,13 @@
    "file": "Preghiere del Mattino .mp3",
    "titolo": "Preghiere del Mattino",
    "durata": 243.15
+  },
+  {
+   "ora": "21:00",
+   "giorni": [],
+   "file": "Ore 21. 3 preghiere della sera .mp3",
+   "titolo": "Ore 21. Tre preghiere della sera",
+   "durata": 81.32
   }
  ]
 }
