@@ -2,19 +2,19 @@
  "brani": [
   {
    "file": "Gesu_e_la_Salvezza.mp3",
-   "titolo": "Gesu_e_la_Salvezza",
+   "titolo": "Gesù é la Salvezza",
    "durata": 210.08
   },
   {
    "file": "Stella_del_Cielo.mp3",
-   "titolo": "Stella_del_Cielo",
+   "titolo": "Stella del Cielo",
    "durata": 177.27
   }
  ],
  "annunci": [
   {
    "file": "registrazione_31-12-2026.mp3",
-   "titolo": "registrazione_31-12-2026",
+   "titolo": "Sigla",
    "durata": 29.96
   }
  ],
@@ -27,7 +27,7 @@
    "ora": "07:45",
    "giorni": [],
    "file": "Preghiere del Mattino .mp3",
-   "titolo": "Preghiere del Mattino ",
+   "titolo": "Preghiere del Mattino",
    "durata": 243.15
   }
  ]
