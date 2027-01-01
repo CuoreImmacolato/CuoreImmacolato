@@ -22,5 +22,13 @@
  "inizio": "00:00",
  "fine": "23:59",
  "ogni": 1,
- "appuntamenti": []
+ "appuntamenti": [
+  {
+   "ora": "07:45",
+   "giorni": [],
+   "file": "Preghiere del Mattino .mp3",
+   "titolo": "Preghiere del Mattino ",
+   "durata": 243.15
+  }
+ ]
 }
