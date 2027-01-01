@@ -9,6 +9,11 @@
    "file": "Stella_del_Cielo.mp3",
    "titolo": "Stella del Cielo",
    "durata": 177.27
+  },
+  {
+   "file": "Maria Madre di Speranza.mp3",
+   "titolo": "Maria Madre di Speranza",
+   "durata": 329.61
   }
  ],
  "annunci": [
@@ -16,6 +21,11 @@
    "file": "registrazione_31-12-2026.mp3",
    "titolo": "Sigla",
    "durata": 29.96
+  },
+  {
+   "file": "Un messaggio d’Amore.mp3",
+   "titolo": "Un messaggio d’Amore",
+   "durata": 31.5
   }
  ],
  "nome": "Podcast Cuore Immacolato",
