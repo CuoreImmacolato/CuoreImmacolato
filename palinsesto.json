@@ -2,7 +2,7 @@
  "brani": [
   {
    "file": "Gesu_e_la_Salvezza.mp3",
-   "titolo": "Gesù é la Salvezza",
+   "titolo": "Canto - Gesù é la Salvezza",
    "durata": 210.08
   },
   {
@@ -24,6 +24,11 @@
    "file": "Maria Madre di Speranza.mp3",
    "titolo": "Maria Madre di Speranza",
    "durata": 329.61
+  },
+  {
+   "file": "Il Signore é il mio pastore .mp3",
+   "titolo": "Il Signore é il mio pastore ",
+   "durata": 151.95
   }
  ],
  "annunci": [
